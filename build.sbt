@@ -1,6 +1,6 @@
-ThisBuild / scalaVersion := "3.9.0"
+ThisBuild / scalaVersion := "3.10.0"
 
-val zioVersion = "2.1.27"
+val zioVersion = "2.1.28"
 
 lazy val core = project.settings(
     name := "uiglue",
@@ -10,7 +10,7 @@ lazy val core = project.settings(
       "dev.zio" %%% "zio" % zioVersion,
       "dev.zio" %%% "zio-streams" % zioVersion,
       "org.scala-js" %%% "scala-js-macrotask-executor" % "1.1.1",
-      "io.github.cquiroz" %%% "scala-java-time" % "2.6.0"
+      "io.github.cquiroz" %%% "scala-java-time" % "2.11.0"
     )
   ).enablePlugins(ScalaJSPlugin)
 
