@@ -7,10 +7,10 @@ lazy val core = project.settings(
     baseDirectory := file("core"),
     sourceDirectory := baseDirectory.value / "src",
     libraryDependencies ++= Seq(
-      "dev.zio" %%% "zio" % zioVersion,
-      "dev.zio" %%% "zio-streams" % zioVersion,
-      "org.scala-js" %%% "scala-js-macrotask-executor" % "1.1.1",
-      "io.github.cquiroz" %%% "scala-java-time" % "2.11.0"
+      "dev.zio" %% "zio" % zioVersion,
+      "dev.zio" %% "zio-streams" % zioVersion,
+      "org.scala-js" %% "scala-js-macrotask-executor" % "1.1.1",
+      "io.github.cquiroz" %% "scala-java-time" % "2.11.0"
     )
   ).enablePlugins(ScalaJSPlugin)
 
@@ -21,7 +21,7 @@ lazy val examples = project.settings(
   skip / publish := true,
   Compile / scalaJSUseMainModuleInitializer := true,
   libraryDependencies ++= Seq(
-    "org.scala-js" %%% "scalajs-dom" % "2.8.1",
-    "com.github.japgolly.scalajs-react"  %%% "core" % "2.1.3"
+    "org.scala-js" %% "scalajs-dom" % "2.8.1",
+    "com.github.japgolly.scalajs-react"  %% "core" % "2.1.3"
   )
 ).dependsOn(core).enablePlugins(ScalaJSPlugin)
