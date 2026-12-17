@@ -2,10 +2,9 @@ ThisBuild / scalaVersion := "3.10.0"
 
 val zioVersion = "2.1.28"
 
-lazy val core = project.settings(
+lazy val core = project.in(file("core")).settings(
     name := "uiglue",
-    baseDirectory := file("core"),
-    sourceDirectory := baseDirectory.value / "src",
+    Compile / packageSrc / publishArtifact := true,
     libraryDependencies ++= Seq(
       "dev.zio" %% "zio" % zioVersion,
       "dev.zio" %% "zio-streams" % zioVersion,
@@ -14,14 +13,12 @@ lazy val core = project.settings(
     )
   ).enablePlugins(ScalaJSPlugin)
 
-lazy val examples = project.settings(
+lazy val examples = project.in(file("examples")).settings(
   name := "Examples",
-  baseDirectory := file("examples"),
-  sourceDirectory := baseDirectory.value / "src",
-  skip / publish := true,
+  publish / skip := true,
   Compile / scalaJSUseMainModuleInitializer := true,
   libraryDependencies ++= Seq(
     "org.scala-js" %% "scalajs-dom" % "2.8.1",
     "com.github.japgolly.scalajs-react"  %% "core" % "2.1.3"
   )
-).dependsOn(core).enablePlugins(ScalaJSPlugin)
+).dependsOn(LocalProject("core")).enablePlugins(ScalaJSPlugin)
